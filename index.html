@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Trains Lille Tournai</title>
-<meta name="description" content="Horaires des trains TER directs entre Lille Flandres et Tournai, du lundi au vendredi et le samedi, avec le prochain départ.">
+<meta name="description" content="Horaires des trains TER directs entre Lille Flandres et Tournai, en semaine et le samedi, avec le prochain départ.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
@@ -46,7 +46,7 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 <header>
   <div class="in">
     <h1>Trains Lille Flandres ⇄ Tournai</h1>
-    <div class="tabs" role="group" aria-label="Jour"><button id="t-lun" aria-pressed="false">Lundi</button><button id="t-sam" aria-pressed="false">Samedi</button></div>
+    <div class="tabs" role="group" aria-label="Jour"><button id="t-lun" aria-pressed="false">En semaine</button><button id="t-sam" aria-pressed="false">Samedi</button></div>
     <p class="day" id="day"></p>
     <div class="two">
       <div><h2>Lille → Tournai</h2><p class="big" id="n0"></p><p class="when" id="w0"></p></div>
@@ -56,7 +56,7 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 </header>
 <main class="in">
   <section id="lun">
-<h2>Du lundi au vendredi</h2>
+<h2>Horaires de semaine</h2>
 <div class="two">
 <table><caption>Lille → Tournai</caption><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody>
 <tr><td>06:01</td><td>06:30</td><td>29 min</td></tr>
@@ -99,7 +99,7 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 </div>
   </section>
   <section id="sam">
-<h2>Le samedi</h2>
+<h2>Horaires du samedi</h2>
 <div class="two">
 <table><caption>Lille → Tournai</caption><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody>
 <tr><td>06:54</td><td>07:21</td><td>27 min</td></tr>
@@ -145,7 +145,7 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 {
 const $=i=>document.getElementById(i),min=h=>+h.slice(0,2)*60+ +h.slice(3);
 document.documentElement.className='js';
-const days={lun:'Du lundi au vendredi, sauf le 25 décembre et le 1er janvier',sam:'Le samedi'},name={lun:'lundi',sam:'samedi'};
+const days={lun:'Horaires de semaine, sauf le 25 décembre et le 1er janvier',sam:'Horaires du samedi'},name={lun:'en semaine',sam:'le samedi'};
 const off=['2026-12-25','2027-01-01'];
 const rows=(d,k)=>[...document.querySelectorAll('#'+d+' tbody')[k].rows];
 const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
