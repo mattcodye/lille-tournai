@@ -3,25 +3,34 @@
 <head>
 <meta charset="utf-8">
 <title>Trains Lille Tournai</title>
-<meta name="claude:search" content="Horaires des trains entre Lille Flandres et Tournai, dans les deux sens, côte à côte. Le prochain départ de chaque sens s'affiche en grand et sa ligne est surlignée dans la liste. Fiche horaire simple, bandeau pêche, texte bordeaux, surlignage jaune.">
+<meta name="description" content="Horaires des trains TER directs entre Lille Flandres et Tournai, du lundi au vendredi et le samedi, avec le prochain départ.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17070d);--ink:light-dark(#35060f,#ffe9e2);--mute:light-dark(#7c5059,#b98f96);--line:light-dark(#ecd3cf,#43202b);--sky:light-dark(#fbb9a5,#3d1022);--cond:"Barlow Condensed","Arial Narrow",sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
-h1,h2,p{margin:0}
+h1,h2,h3,p{margin:0}
 .in{max-width:860px;margin:auto;padding-inline:16px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,5vw,56px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,5vw,56px);align-items:start}
 header{background:var(--sky);padding-block:22px 20px}
-h1{font:700 clamp(30px,5vw,40px)/1.05 var(--cond);margin-bottom:18px}
+h1{font:700 clamp(30px,5vw,40px)/1.05 var(--cond);margin-bottom:14px}
 h2{font:600 clamp(20px,3.4vw,26px)/1.1 var(--cond)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:10px;background:light-dark(#35060f1f,#ffffff1a);max-width:360px}
+.tabs button{font:600 17px/1.2 Barlow,Arial,sans-serif;color:inherit;min-height:44px;border:0;border-radius:7px;background:none;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#ffd23f;color:#35060f}
+.tabs button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.day{font-size:15px;font-weight:500;margin:8px 0 18px}
 .big{font:700 clamp(60px,15vw,104px)/.95 var(--cond);margin-block:4px 2px}
+.big.end{font-size:clamp(36px,9.5vw,72px);line-height:1.5}
 .when{font-size:clamp(16px,2.6vw,20px);font-weight:600}
-html:not(.js) :is(.big,.when){display:none}
 main{padding-block:14px 28px}
+section+section{margin-top:28px}
 table{width:100%;border-collapse:collapse}
+caption{text-align:start;font:600 18px/1.3 var(--cond);padding:6px}
+.js section h2,.js caption{display:none}
+html:not(.js) :is(.tabs,.day,.big,.when,header .two){display:none}
 th{font-size:14px;font-weight:500;color:var(--mute);text-align:start;padding:6px}
 td{padding:6px;border-top:1px solid var(--line);font:600 21px/1.3 var(--cond)}
 td:first-child{font-weight:700}
@@ -37,15 +46,62 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 <header>
   <div class="in">
     <h1>Trains Lille Flandres ⇄ Tournai</h1>
+    <div class="tabs" role="group" aria-label="Jour"><button id="t-lun" aria-pressed="false">Lundi</button><button id="t-sam" aria-pressed="false">Samedi</button></div>
+    <p class="day" id="day"></p>
     <div class="two">
-      <div><h2>Lille → Tournai</h2><p class="big" id="n0">--:--</p><p class="when" id="w0"></p></div>
-      <div><h2>Tournai → Lille</h2><p class="big" id="n1">--:--</p><p class="when" id="w1"></p></div>
+      <div><h2>Lille → Tournai</h2><p class="big" id="n0"></p><p class="when" id="w0"></p></div>
+      <div><h2>Tournai → Lille</h2><p class="big" id="n1"></p><p class="when" id="w1"></p></div>
     </div>
   </div>
 </header>
 <main class="in">
-  <div class="two">
-    <table aria-label="Lille Flandres vers Tournai"><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody id="b0">
+  <section id="lun">
+<h2>Du lundi au vendredi</h2>
+<div class="two">
+<table><caption>Lille → Tournai</caption><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody>
+<tr><td>06:01</td><td>06:30</td><td>29 min</td></tr>
+<tr><td>07:08</td><td>07:39</td><td>31 min</td></tr>
+<tr><td>07:32</td><td>07:58</td><td>26 min</td></tr>
+<tr><td>08:08</td><td>08:37</td><td>29 min</td></tr>
+<tr><td>09:08</td><td>09:35</td><td>27 min</td></tr>
+<tr><td>10:08</td><td>10:35</td><td>27 min</td></tr>
+<tr><td>12:08</td><td>12:37</td><td>29 min</td></tr>
+<tr><td>13:08</td><td>13:35</td><td>27 min</td></tr>
+<tr><td>15:08</td><td>15:35</td><td>27 min</td></tr>
+<tr><td>16:08</td><td>16:36</td><td>28 min</td></tr>
+<tr><td>17:08</td><td>17:35</td><td>27 min</td></tr>
+<tr><td>17:32</td><td>18:05</td><td>33 min</td></tr>
+<tr><td>18:08</td><td>18:35</td><td>27 min</td></tr>
+<tr><td>19:08</td><td>19:35</td><td>27 min</td></tr>
+<tr><td>20:08</td><td>20:35</td><td>27 min</td></tr>
+<tr><td>22:08</td><td>22:32</td><td>24 min</td></tr>
+</tbody></table>
+<table><caption>Tournai → Lille</caption><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody>
+<tr><td>06:22</td><td>06:52</td><td>30 min</td></tr>
+<tr><td>06:47</td><td>07:22</td><td>35 min</td></tr>
+<tr><td>07:22</td><td>07:52</td><td>30 min</td></tr>
+<tr><td>08:08</td><td>08:34</td><td>26 min</td></tr>
+<tr><td>08:22</td><td>08:52</td><td>30 min</td></tr>
+<tr><td>09:22</td><td>09:52</td><td>30 min</td></tr>
+<tr><td>10:22</td><td>10:52</td><td>30 min</td></tr>
+<tr><td>11:22</td><td>11:52</td><td>30 min</td></tr>
+<tr><td>12:22</td><td>12:54</td><td>32 min</td></tr>
+<tr><td>13:22</td><td>13:52</td><td>30 min</td></tr>
+<tr><td>15:22</td><td>15:52</td><td>30 min</td></tr>
+<tr><td>16:21</td><td>16:52</td><td>31 min</td></tr>
+<tr><td>16:49</td><td>17:20</td><td>31 min</td></tr>
+<tr><td>17:22</td><td>17:52</td><td>30 min</td></tr>
+<tr><td>18:22</td><td>18:52</td><td>30 min</td></tr>
+<tr><td>19:22</td><td>19:52</td><td>30 min</td></tr>
+<tr><td>20:22</td><td>20:52</td><td>30 min</td></tr>
+<tr><td>21:22</td><td>21:52</td><td>30 min</td></tr>
+</tbody></table>
+</div>
+  </section>
+  <section id="sam">
+<h2>Le samedi</h2>
+<div class="two">
+<table><caption>Lille → Tournai</caption><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody>
 <tr><td>06:54</td><td>07:21</td><td>27 min</td></tr>
 <tr><td>07:49</td><td>08:21</td><td>32 min</td></tr>
 <tr><td>08:49</td><td>09:21</td><td>32 min</td></tr>
@@ -63,7 +119,7 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 <tr><td>20:54</td><td>21:21</td><td>27 min</td></tr>
 <tr><td>21:54</td><td>22:21</td><td>27 min</td></tr>
 </tbody></table>
-    <table aria-label="Tournai vers Lille Flandres"><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody id="b1">
+<table><caption>Tournai → Lille</caption><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody>
 <tr><td>06:36</td><td>07:04</td><td>28 min</td></tr>
 <tr><td>07:36</td><td>08:09</td><td>33 min</td></tr>
 <tr><td>08:36</td><td>09:04</td><td>28 min</td></tr>
@@ -81,29 +137,36 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 <tr><td>20:36</td><td>21:04</td><td>28 min</td></tr>
 <tr><td>21:44</td><td>22:12</td><td>28 min</td></tr>
 </tbody></table>
-  </div>
-  <footer>5,40 € le trajet, quel que soit le train. Horaires théoriques, sans les retards. Les jours de circulation sont à vérifier auprès de la SNCF ou de la SNCB.</footer>
+</div>
+  </section>
+  <footer>5,40 € le trajet, quel que soit le train. Trains TER directs. Horaires SNCF TER publiés le 14 décembre 2026, valables jusqu'au 8 janvier 2027, sans les retards ni les suppressions. Le dimanche et les jours fériés, le premier train part à 08:54 de Lille et à 08:36 de Tournai.</footer>
 </main>
 <script>
 {
-const $=i=>document.getElementById(i);
-const D=['06:54-07:21 07:49-08:21 08:49-09:21 09:54-10:21 10:54-11:21 11:54-12:21 12:49-13:21 13:54-14:21 14:54-15:21 15:54-16:21 16:54-17:21 17:49-18:21 18:54-19:21 19:53-20:21 20:54-21:21 21:54-22:21',
-'06:36-07:04 07:36-08:09 08:36-09:04 09:36-10:04 10:36-11:04 11:36-12:04 12:36-13:06 13:36-14:04 14:36-15:04 15:36-16:04 16:36-17:04 17:36-18:04 18:36-19:04 19:36-20:04 20:36-21:04 21:44-22:12'].map(s=>s.split(' ').map(x=>x.split('-')));
-const min=h=>+h.slice(0,2)*60+ +h.slice(3);
-const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const len=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+const $=i=>document.getElementById(i),min=h=>+h.slice(0,2)*60+ +h.slice(3);
 document.documentElement.className='js';
-let last='';
+const days={lun:'Du lundi au vendredi, sauf le 25 décembre et le 1er janvier',sam:'Le samedi'},name={lun:'lundi',sam:'samedi'};
+const off=['2026-12-25','2027-01-01'];
+const rows=(d,k)=>[...document.querySelectorAll('#'+d+' tbody')[k].rows];
+const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const now=()=>{const p={};fmt.formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{d:p.year+'-'+p.month+'-'+p.day,t:p.hour+':'+p.minute}};
+const kind=d=>{const w=new Date(d+'T12:00:00Z').getUTCDay();return off.includes(d)||w===0?null:w===6?'sam':'lun'};
+const next=d=>{let x=new Date(d+'T12:00:00Z'),k;while(!(k=kind(x.toISOString().slice(0,10))))x=new Date(+x+864e5);return k};
+const len=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
+let sel=null,last='';
 const paint=()=>{
-  const c=clock.format(new Date());if(c===last)return;last=c;
-  const n=min(c);
-  D.forEach((l,k)=>{
-    const f=l.findIndex(x=>min(x[0])>=n),i=f<0?0:f,r=min(l[i][0])-n;
-    $('n'+k).textContent=l[i][0];
-    $('w'+k).textContent=f<0?'demain matin':r?'dans '+len(r):'départ maintenant';
-    [...$('b'+k).rows].forEach((t,j)=>{t.className=j===i?'on':min(l[j][0])<n?'past':''});
+  const c=now(),s=sel||next(c.d),key=c.d+c.t+s;if(key===last)return;last=key;
+  const live=kind(c.d)===s,n=min(c.t);
+  for(const d in days){$(d).hidden=d!==s;$('t-'+d).setAttribute('aria-pressed',d===s)}
+  $('day').textContent=days[s];
+  [0,1].forEach(k=>{
+    const r=rows(s,k),t=r.map(x=>x.cells[0].textContent),f=live?t.findIndex(x=>min(x)>=n):0,w=f<0?0:min(t[f])-n;
+    $('n'+k).textContent=f<0?'Terminé':t[f];$('n'+k).className=f<0?'big end':'big';
+    $('w'+k).textContent=!live?'premier train '+name[s]:f<0?"plus de train aujourd'hui":w?'dans '+len(w):'départ maintenant';
+    r.forEach((x,j)=>{x.className=!live?'':j===f?'on':min(t[j])<n?'past':''});
   });
 };
+for(const d in days)$('t-'+d).onclick=()=>{sel=d;paint()};
 paint();setInterval(paint,1000);
 }
 </script>
