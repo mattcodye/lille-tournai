@@ -19,6 +19,7 @@ h1{font:700 clamp(30px,5vw,40px)/1.05 var(--cond);margin-bottom:18px}
 h2{font:600 clamp(20px,3.4vw,26px)/1.1 var(--cond)}
 .big{font:700 clamp(60px,15vw,104px)/.95 var(--cond);margin-block:4px 2px}
 .when{font-size:clamp(16px,2.6vw,20px);font-weight:600}
+html:not(.js) :is(.big,.when){display:none}
 main{padding-block:14px 28px}
 table{width:100%;border-collapse:collapse}
 th{font-size:14px;font-weight:500;color:var(--mute);text-align:start;padding:6px}
@@ -44,8 +45,42 @@ footer{margin-top:18px;font-size:15px;color:var(--mute)}
 </header>
 <main class="in">
   <div class="two">
-    <table aria-label="Lille Flandres vers Tournai"><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody id="b0"></tbody></table>
-    <table aria-label="Tournai vers Lille Flandres"><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody id="b1"></tbody></table>
+    <table aria-label="Lille Flandres vers Tournai"><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody id="b0">
+<tr><td>06:54</td><td>07:21</td><td>27 min</td></tr>
+<tr><td>07:49</td><td>08:21</td><td>32 min</td></tr>
+<tr><td>08:49</td><td>09:21</td><td>32 min</td></tr>
+<tr><td>09:54</td><td>10:21</td><td>27 min</td></tr>
+<tr><td>10:54</td><td>11:21</td><td>27 min</td></tr>
+<tr><td>11:54</td><td>12:21</td><td>27 min</td></tr>
+<tr><td>12:49</td><td>13:21</td><td>32 min</td></tr>
+<tr><td>13:54</td><td>14:21</td><td>27 min</td></tr>
+<tr><td>14:54</td><td>15:21</td><td>27 min</td></tr>
+<tr><td>15:54</td><td>16:21</td><td>27 min</td></tr>
+<tr><td>16:54</td><td>17:21</td><td>27 min</td></tr>
+<tr><td>17:49</td><td>18:21</td><td>32 min</td></tr>
+<tr><td>18:54</td><td>19:21</td><td>27 min</td></tr>
+<tr><td>19:53</td><td>20:21</td><td>28 min</td></tr>
+<tr><td>20:54</td><td>21:21</td><td>27 min</td></tr>
+<tr><td>21:54</td><td>22:21</td><td>27 min</td></tr>
+</tbody></table>
+    <table aria-label="Tournai vers Lille Flandres"><thead><tr><th scope="col">Départ</th><th scope="col">Arrivée</th><th scope="col">Durée</th></tr></thead><tbody id="b1">
+<tr><td>06:36</td><td>07:04</td><td>28 min</td></tr>
+<tr><td>07:36</td><td>08:09</td><td>33 min</td></tr>
+<tr><td>08:36</td><td>09:04</td><td>28 min</td></tr>
+<tr><td>09:36</td><td>10:04</td><td>28 min</td></tr>
+<tr><td>10:36</td><td>11:04</td><td>28 min</td></tr>
+<tr><td>11:36</td><td>12:04</td><td>28 min</td></tr>
+<tr><td>12:36</td><td>13:06</td><td>30 min</td></tr>
+<tr><td>13:36</td><td>14:04</td><td>28 min</td></tr>
+<tr><td>14:36</td><td>15:04</td><td>28 min</td></tr>
+<tr><td>15:36</td><td>16:04</td><td>28 min</td></tr>
+<tr><td>16:36</td><td>17:04</td><td>28 min</td></tr>
+<tr><td>17:36</td><td>18:04</td><td>28 min</td></tr>
+<tr><td>18:36</td><td>19:04</td><td>28 min</td></tr>
+<tr><td>19:36</td><td>20:04</td><td>28 min</td></tr>
+<tr><td>20:36</td><td>21:04</td><td>28 min</td></tr>
+<tr><td>21:44</td><td>22:12</td><td>28 min</td></tr>
+</tbody></table>
   </div>
   <footer>5,40 € le trajet, quel que soit le train. Horaires théoriques, sans les retards. Les jours de circulation sont à vérifier auprès de la SNCF ou de la SNCB.</footer>
 </main>
@@ -57,7 +92,7 @@ const D=['06:54-07:21 07:49-08:21 08:49-09:21 09:54-10:21 10:54-11:21 11:54-12:2
 const min=h=>+h.slice(0,2)*60+ +h.slice(3);
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const len=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');
-D.forEach((l,k)=>{$('b'+k).innerHTML=l.map(([d,a])=>`<tr><td>${d}</td><td>${a}</td><td>${min(a)-min(d)} min</td></tr>`).join('')});
+document.documentElement.className='js';
 let last='';
 const paint=()=>{
   const c=clock.format(new Date());if(c===last)return;last=c;
